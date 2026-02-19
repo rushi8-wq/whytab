@@ -16,16 +16,16 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="title">${tab.title}</div>
         <div class="reason">${tab.reason}</div>
         <button class="open">Open</button>
-        <button class="delete">Delete</button>
+        <button class="done"> Done</button>
       `;
 
-      // Open tab
+      // OPEN button → open the saved URL
       div.querySelector(".open").addEventListener("click", () => {
         chrome.tabs.create({ url: tab.url });
       });
 
-      // Delete tab
-      div.querySelector(".delete").addEventListener("click", () => {
+      // DONE button → delete from storage
+      div.querySelector(".done").addEventListener("click", () => {
         chrome.storage.local.remove(String(tab.tabId), () => {
           div.remove();
         });
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       chrome.storage.local.set({ [tab.id]: tabData }, () => {
         console.log("Saved:", tabData);
-        location.reload(); // refresh popup
+        location.reload();
       });
     });
   });
