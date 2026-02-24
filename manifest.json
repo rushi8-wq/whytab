@@ -12,5 +12,17 @@
     "default_popup": "popup.html"
   },
 
-  "permissions": ["tabs", "storage"]
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }
